@@ -11,3 +11,27 @@ body {
   line-height: 1.5;
   min-height: 100vh;
 }
+
+.container {
+  margin-top: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.square {
+  height: 64px;
+  width: 64px;
+  background-color: antiquewhite;
+  border: 2px solid #333333;
+}
+
+.hover {
+  background-color: blueviolet;
+}
