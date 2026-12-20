@@ -20,7 +20,7 @@ main {
   gap: 16px;
 }
 
-.container {
+.grid-container {
   display: flex;
   flex-direction: column;
   width: min(100%, 80vh, 960px);
@@ -37,7 +37,7 @@ main {
   flex: 1;
 }
 
-.hover {
+.colored {
   background-color: blueviolet;
 }
 

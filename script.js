@@ -1,9 +1,11 @@
 const INITIAL_GRID_SIZE = 16;
+const MIN_GRID_SIZE = 1;
+const MAX_GRID_SIZE = 100;
 
-const container = document.querySelector(".container");
+const container = document.querySelector(".grid-container");
 const button = document.querySelector("button");
 
-function createSquares(container, gridSize) {
+function createGrid(container, gridSize) {
   for (let i = 0; i < gridSize; i++) {
     const row = document.createElement("div");
     row.classList.add("row");
@@ -11,7 +13,7 @@ function createSquares(container, gridSize) {
       const square = document.createElement("div");
       square.classList.add("square");
       square.addEventListener("mouseenter", () => {
-        square.classList.add("hover");
+        square.classList.add("colored");
       });
       row.appendChild(square);
     }
@@ -19,22 +21,26 @@ function createSquares(container, gridSize) {
   }
 }
 
-function removeSquares(container) {
+function clearGrid(container) {
   container.replaceChildren();
 }
 
-createSquares(container, INITIAL_GRID_SIZE);
+createGrid(container, INITIAL_GRID_SIZE);
 
 button.addEventListener("click", () => {
   const userInput = prompt(
-    "What is the number of squares per side? Maximum: 100",
+    `What is the number of squares per side? Maximum: ${MAX_GRID_SIZE}`,
   );
   if (userInput === null) return;
 
   const gridSize = Number(userInput);
-  if (Number.isInteger(gridSize) && gridSize >= 1 && gridSize <= 100) {
-    removeSquares(container);
-    createSquares(container, Number(gridSize));
+  if (
+    Number.isInteger(gridSize) &&
+    gridSize >= MIN_GRID_SIZE &&
+    gridSize <= MAX_GRID_SIZE
+  ) {
+    clearGrid(container);
+    createGrid(container, gridSize);
   } else {
     alert("Input is not valid!");
   }
