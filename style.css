@@ -12,26 +12,53 @@ body {
   min-height: 100vh;
 }
 
-.container {
+main {
   margin-top: 64px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 16px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 80vh, 960px);
+  aspect-ratio: 1 / 1;
 }
 
 .row {
   display: flex;
-  justify-content: center;
-  align-items: center;
+  flex: 1;
 }
 
 .square {
-  height: 64px;
-  width: 64px;
   background-color: antiquewhite;
-  border: 2px solid #333333;
+  flex: 1;
 }
 
 .hover {
   background-color: blueviolet;
+}
+
+button {
+  padding: 10px 24px;
+  font-size: 16px;
+  font-weight: 500;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+button:active {
+  transform: scale(0.96);
 }
