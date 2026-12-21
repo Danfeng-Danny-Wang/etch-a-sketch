@@ -12,9 +12,6 @@ function createGrid(container, gridSize) {
     for (let j = 0; j < gridSize; j++) {
       const square = document.createElement("div");
       square.classList.add("square");
-      square.addEventListener("mouseenter", () => {
-        square.classList.add("colored");
-      });
       row.appendChild(square);
     }
     container.appendChild(row);
@@ -26,6 +23,13 @@ function clearGrid(container) {
 }
 
 createGrid(container, INITIAL_GRID_SIZE);
+
+container.addEventListener("mouseover", (event) => {
+  const square = event.target.closest(".square");
+  if (!square) return;
+
+  square.classList.add("colored");
+});
 
 button.addEventListener("click", () => {
   const userInput = prompt(
